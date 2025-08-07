@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abir Maji - Portfolio</title>
+    
+    <!-- Performance Optimizations -->
+    <link rel="preload" href="images/video1.mp4" as="video" type="video/mp4">
+    <link rel="preload" href="images/favicon.png" as="image">
+    <link rel="preload" href="images/bgm1.jpeg" as="image">
+    <link rel="preload" href="images/bgm2.jpg" as="image">
+    <link rel="preload" href="images/bgm.jpg" as="image">
+    <link rel="preload" href="images/profile.jpg" as="image">
+    
+    <!-- Font Optimization -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
+    
+    <!-- Critical CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Meta tags for performance -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Abir Maji - Full Stack Developer Portfolio">
+    <meta name="theme-color" content="#00e5ff">
+</head>
+<body>
+    <!-- Optimized Background Elements -->
+    <div class="grid-pattern"></div>
+    <div class="particles-container">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+    <div class="energy-waves">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+    <div class="glow-orbs">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="#home">Abir's Portfolio</a>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#academics" class="nav-link">Academics</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <button class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+<section id="home" class="hero-section">
+    <div class="hero-background">
+        <video autoplay muted loop id="hero-video" preload="metadata">
+            <source src="images/video1.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-particles"></div>
+    </div>
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-greeting">
+                    <span class="greeting-text">Hello, I'm</span>
+                </div>
+                <h1 class="hero-title">
+                    <span class="typing-text" id="typing-text"></span>
+                    <span class="cursor">|</span>
+                </h1>
+                <p class="hero-subtitle">Full Stack Developer & Java Programmer</p>
+                <p class="hero-description">
+                    Passionate about building robust, scalable applications as a Java and Full Stack Developer, 
+                    crafting seamless user experiences and efficient backend systems to bring ideas to life.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">
+                        <span>Get In Touch</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="resume.pdf" target="_blank" class="btn btn-secondary">
+                        <i class="fas fa-download"></i>
+                        <span>Download Resume</span>
+                    </a>
+                </div>
+                <div class="hero-scroll-indicator">
+                    <div class="scroll-arrow"></div>
+                    <span>Scroll to explore</span>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="blob-container">
+                    <div class="blob-shape">
+                        <img src="images/favicon.png" alt="Abir Maji" class="profile-image" loading="eager">
+                    </div>
+                    <div class="blob-glow"></div>
+                    <div class="floating-elements">
+                        <div class="float-element" data-speed="2">⚡</div>
+                        <div class="float-element" data-speed="1.5">💻</div>
+                        <div class="float-element" data-speed="2.5">🚀</div>
+                        <div class="float-element" data-speed="1">⚙️</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <!-- About Section -->
+    <section id="about" class="about-section" data-lazy="true">
+        <div class="container">
+            <div class="about-header">
+                <h2 class="section-title">
+                    <i class="fas fa-user"></i>
+                    About <span class="highlight">Me</span>
+                </h2>
+            </div>
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="images/bgm1.jpeg" alt="Abir Maji" class="about-profile-image" loading="lazy">
+                </div>
+                <div class="about-text">
+                    <div class="about-intro">
+                        <h3>I'm <span class="highlight">Abir</span></h3>
+                        <p class="role">Full Stack Developer</p>
+                    </div>
+                    <p class="about-description">
+                        I am a Full-Stack developer based in Asansol, India. I am an Information Technology undergraduate from SPPU. 
+                        I am very passionate about improving my coding skills & developing applications & websites. 
+                        I build WebApps and Websites using MERN Stack. Working for myself to improve my skills. 
+                        Love to build Full-Stack clones.
+                    </p>
+                    <div class="about-contact">
+                        <div class="contact-item">
+                            <span class="label">Email:</span>
+                            <a href="mailto:abirmaji12345@gmail.com" class="contact-link">abirmaji12345@gmail.com</a>
+                        </div>
+                        <div class="contact-item">
+                            <span class="label">Place:</span>
+                            <span class="contact-info">Asansol, India - 713301</span>
+                        </div>
+                    </div>
+                    <div class="about-actions">
+                        <a href="resume.pdf" target="_blank" class="btn btn-resume">
+                            <span>Resume</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academics Section -->
+    <section id="academics" class="academics-section" data-lazy="true">
+        <div class="container">
+            <h2 class="section-title">Academics</h2>
+            <div class="academics-grid">
+                <div class="academic-card">
+                    <div class="card-header">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3>College</h3>
+                    </div>
+                    <div class="card-image">
+                        <img src="images/aec.jpeg" alt="College" class="academic-image" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <h4>Your University Name</h4>
+                        <p><strong>Branch:</strong> Computer Science Engineering</p>
+                        <p><strong>CGPA:</strong> 8.5/10</p>
+                        <p><strong>Year:</strong> 2020-2024</p>
+                    </div>
+                </div>
+                <div class="academic-card">
+                    <div class="card-header">
+                        <i class="fas fa-school"></i>
+                        <h3>12th Grade</h3>
+                    </div>
+                    <div class="card-image">
+                        <img src="images/bgm.jpg" alt="12th Grade" class="academic-image" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <h4>Your School Name</h4>
+                        <p><strong>Board:</strong> CBSE</p>
+                        <p><strong>Percentage:</strong> 92%</p>
+                        <p><strong>Year:</strong> 2020</p>
+                    </div>
+                </div>
+                <div class="academic-card">
+                    <div class="card-header">
+                        <i class="fas fa-book"></i>
+                        <h3>10th Grade</h3>
+                    </div>
+                    <div class="card-image">
+                        <img src="images/bgm1.jpeg" alt="10th Grade" class="academic-image" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <h4>Your School Name</h4>
+                        <p><strong>Board:</strong> CBSE</p>
+                        <p><strong>Percentage:</strong> 95%</p>
+                        <p><strong>Year:</strong> 2018</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills & Projects Section -->
+    <section id="skills" class="skills-section" data-lazy="true">
+        <div class="container">
+            <h2 class="section-title">Skills & Projects</h2>
+            
+            <!-- Skills -->
+            <div class="skills-container">
+                <h3 class="subsection-title">Technical Skills</h3>
+                <div class="skills-bars">
+                    <div class="skill-bar">
+                        <div class="skill-info">
+                            <span class="skill-name">JavaScript</span>
+                            <span class="skill-percentage">90%</span>
+                        </div>
+                        <div class="skill-progress">
+                            <div class="skill-fill" data-percentage="90"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-info">
+                            <span class="skill-name">React</span>
+                            <span class="skill-percentage">85%</span>
+                        </div>
+                        <div class="skill-progress">
+                            <div class="skill-fill" data-percentage="85"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-info">
+                            <span class="skill-name">Node.js</span>
+                            <span class="skill-percentage">80%</span>
+                        </div>
+                        <div class="skill-progress">
+                            <div class="skill-fill" data-percentage="80"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-info">
+                            <span class="skill-name">Python</span>
+                            <span class="skill-percentage">75%</span>
+                        </div>
+                        <div class="skill-progress">
+                            <div class="skill-fill" data-percentage="75"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-info">
+                            <span class="skill-name">HTML/CSS</span>
+                            <span class="skill-percentage">95%</span>
+                        </div>
+                        <div class="skill-progress">
+                            <div class="skill-fill" data-percentage="95"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-info">
+                            <span class="skill-name">MongoDB</span>
+                            <span class="skill-percentage">70%</span>
+                        </div>
+                        <div class="skill-progress">
+                            <div class="skill-fill" data-percentage="70"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-info">
+                            <span class="skill-name">Git</span>
+                            <span class="skill-percentage">85%</span>
+                        </div>
+                        <div class="skill-progress">
+                            <div class="skill-fill" data-percentage="85"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-info">
+                            <span class="skill-name">AWS</span>
+                            <span class="skill-percentage">65%</span>
+                        </div>
+                        <div class="skill-progress">
+                            <div class="skill-fill" data-percentage="65"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projects -->
+            <div class="projects-container">
+                <h3 class="subsection-title">Featured Projects</h3>
+                <div class="projects-grid">
+                    <div class="project-card" data-lazy="true">
+                        <div class="project-header">
+                            <h4>To-Do List Website</h4>
+                            <div class="project-links">
+                                <a href="#" target="_blank" class="project-link">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                                <a href="#" target="_blank" class="project-link">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <p class="project-description">
+                            Crafted a stylish, responsive task manager (To Do List) with smooth UI and local content-saving using modern HTML, CSS, and JavaScript — built for clarity, speed, and seamless productivity.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JAVASCRIPT</span>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card" data-lazy="true">
+                        <div class="project-header">
+                            <h4>Weather Dashboard</h4>
+                            <div class="project-links">
+                                <a href="#" target="_blank" class="project-link">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                                <a href="#" target="_blank" class="project-link">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <p class="project-description">
+                            A responsive weather dashboard that displays current weather conditions, 
+                            forecasts, and interactive maps using weather APIs.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">API Integration</span>
+                            <span class="tech-tag">Chart.js</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section" data-lazy="true">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <p class="contact-description">
+                    I'm always open to discussing new opportunities, interesting projects, or just having a chat about technology.
+                </p>
+                <div class="contact-links">
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=abirmaji12345@gmail.com" target="_blank" class="contact-link">
+                        <i class="fas fa-envelope"></i>
+                        <span>abirmaji12345@gmail.com</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/abir-maji-006699318" target="_blank" class="contact-link">
+                        <i class="fab fa-linkedin"></i>
+                        <span>LinkedIn Profile</span>
+                    </a>
+                    <a href="https://github.com/abir5469" target="_blank" class="contact-link">
+                        <i class="fab fa-github"></i>
+                        <span>GitHub Profile</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Abir Maji. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+
+    <video autoplay muted loop id="bg-video">
+        <source src="video.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      
+
+
+</body>
+</html>
