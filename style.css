@@ -36,6 +36,9 @@
   /* Gradients */
   --gradient-primary: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
   --gradient-accent: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+  /* Navbar sizing */
+  --nav-height: 96px;
+  --nav-height-scrolled: 72px;
 }
 
 body.dark-theme {
@@ -84,44 +87,51 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 70px;
+  height: var(--nav-height);
 }
 
 .nav-logo a {
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   font-weight: 700;
   background: var(--gradient-primary);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   text-decoration: none;
+  letter-spacing: 0.5px;
 }
 
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 2.2rem;
 }
 
 .nav-link {
   text-decoration: none;
   color: var(--text-secondary);
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  font-size: 1.02rem;
   transition: color 0.3s ease;
   position: relative;
+  padding: 0.6rem 1rem;
+  border-radius: 9999px;
 }
 
 .nav-link:hover {
   color: var(--primary-color);
+  background: rgba(0, 229, 255, 0.08);
+  box-shadow: 0 6px 18px rgba(0, 229, 255, 0.12);
 }
 
 .nav-link::after {
   content: "";
   position: absolute;
-  bottom: -5px;
+  bottom: -8px;
   left: 0;
   width: 0;
-  height: 2px;
+  height: 3px;
   background: var(--gradient-primary);
   transition: width 0.3s ease;
 }
@@ -134,8 +144,8 @@ body {
   background: none;
   border: 2px solid var(--border-color);
   border-radius: 50%;
-  width: 40px;
-  height: 40px;
+  width: 46px;
+  height: 46px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -156,7 +166,7 @@ body {
 }
 
 .hamburger span {
-  width: 25px;
+  width: 28px;
   height: 3px;
   background: var(--text-primary);
   margin: 3px 0;
@@ -168,7 +178,7 @@ body {
   min-height: 100vh;
   display: flex;
   align-items: center;
-  padding-top: 70px;
+  padding-top: var(--nav-height);
   position: relative;
   overflow: hidden;
 }
@@ -251,15 +261,23 @@ body {
 }
 
 .typing-text {
-  background: var(--gradient-primary);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  /* Fallback color so text never disappears on unsupported browsers */
+  color: #ffffff;
+}
+
+/* Enhance with gradient text where supported */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .typing-text {
+    background: var(--gradient-primary);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 }
 
 .cursor {
-  animation: blink 1s infinite;
-  color: var(--primary-color);
+  display: none; /* Disable blinking cursor when static name is used */
 }
 
 @keyframes blink {
@@ -274,6 +292,48 @@ body {
   opacity: 0;
   animation: fadeInUp 1s ease 0.6s forwards;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Caret for subtitle when typing */
+.hero-subtitle.typing::after {
+  content: '|';
+  display: inline-block;
+  margin-left: 4px;
+  color: var(--primary-color);
+  animation: blink 1s infinite;
+}
+
+/* Glowing pulse after typing completes */
+.subtitle-glow {
+  animation: subtitleGlowPulse 2.2s ease-in-out 1;
+}
+
+@keyframes subtitleGlowPulse {
+  0% { text-shadow: 0 0 6px rgba(0, 229, 255, 0.2), 0 0 12px rgba(0, 229, 255, 0.15); }
+  50% { text-shadow: 0 0 14px rgba(0, 229, 255, 0.45), 0 0 28px rgba(0, 229, 255, 0.25); }
+  100% { text-shadow: 0 0 6px rgba(0, 229, 255, 0.2), 0 0 12px rgba(0, 229, 255, 0.15); }
+}
+
+/* Unique animated subtitle: neon gradient sweep + slight glow pulse */
+.subtitle-animate {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(90deg, #fff, #c9f7ff, #6ff7ff, #1de9b6, #00e5ff, #fff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.25));
+  animation: subtitleGradientSweep 6s linear infinite, subtitleGlow 2.6s ease-in-out infinite;
+}
+
+@keyframes subtitleGradientSweep {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes subtitleGlow {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.18)); }
+  50% { filter: drop-shadow(0 0 12px rgba(0, 229, 255, 0.35)); }
 }
 
 .hero-description {
@@ -541,6 +601,10 @@ body {
 /* Section Styles */
 section {
   padding: 5rem 0;
+}
+
+section[id] {
+  scroll-margin-top: calc(var(--nav-height) + 20px); /* Adjust for larger navbar */
 }
 
 .section-title {
@@ -1048,7 +1112,7 @@ section {
   .nav-menu {
     position: fixed;
     left: -100%;
-    top: 70px;
+    top: var(--nav-height);
     flex-direction: column;
     background-color: var(--bg-primary);
     width: 100%;
@@ -1160,6 +1224,12 @@ section {
   .skill-percentage {
     font-size: 0.8rem;
   }
+
+  /* Larger tappable targets in mobile menu */
+  .nav-link {
+    font-size: 1.1rem;
+    padding: 0.9rem 1.25rem;
+  }
 }
 
 @media (max-width: 480px) {
@@ -1202,7 +1272,7 @@ section {
 /* Smooth scrolling */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: var(--nav-height);
 }
 
 /* Fast Scrolling */
@@ -1555,9 +1625,28 @@ section {
 }
 
 .navbar {
-  background: rgba(0, 0, 0, 0.8);
+  background: rgba(0, 0, 0, 0.65);
   backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+  border-bottom: 1px solid rgba(0, 229, 255, 0.24);
+  box-shadow: 0 12px 30px rgba(0, 229, 255, 0.08), 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.navbar::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.5), transparent);
+  pointer-events: none;
+}
+
+.navbar.is-scrolled .nav-container {
+  height: var(--nav-height-scrolled);
+}
+
+.navbar.is-scrolled {
+  background: rgba(0, 0, 0, 0.75);
+  box-shadow: 0 10px 24px rgba(0, 229, 255, 0.06), 0 1px 8px rgba(0, 0, 0, 0.4);
 }
 
 .about-section,
@@ -1817,4 +1906,98 @@ body.dark-theme::before {
   min-height: 100%;
   object-fit: cover;
   z-index: -1;
+}
+
+/* Contact Form Section */
+.contact-form-section {
+  padding: 4rem 0;
+  background: var(--bg-secondary);
+  animation: fadeInUp 1s ease;
+}
+.contact-form-section .section-title {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.contact-form {
+  max-width: 500px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  padding: 2rem 2.5rem;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  animation: fadeInUp 1s ease 0.2s backwards;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.contact-form input,
+.contact-form textarea {
+  padding: 0.9rem 1.2rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1rem;
+  background: var(--bg-input, #f8f9fa);
+  color: #222; /* Make text dark */
+  caret-color: #222; /* Make caret/cursor dark */
+  transition: border-color 0.3s;
+  outline: none;
+  resize: none;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--primary-color);
+}
+.form-status {
+  margin-top: 1rem;
+  min-height: 1.2em;
+  font-size: 1rem;
+  color: var(--primary-color);
+  text-align: center;
+  transition: color 0.3s;
+}
+@media (max-width: 600px) {
+  .contact-form {
+    padding: 1.2rem 0.5rem;
+  }
+}
+
+
+/* ===================== Global Image Hover Effects ===================== */
+/* Fast, modern, and consistent hover animations for all images */
+img {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  perspective: 1000px;
+  will-change: transform, filter;
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+              filter 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+img:hover,
+img:focus-visible {
+  transform: scale(1.045) rotate3d(1, -1, 0, 0.6deg);
+  filter: saturate(1.15) contrast(1.05) brightness(1.04);
+  box-shadow: 0 14px 32px rgba(0, 229, 255, 0.18), 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Slightly stronger effect for images inside visual cards */
+.card-image:hover img,
+.about-image:hover img {
+  transform: scale(1.06) rotate3d(1, -1, 0, 0.6deg);
+}
+
+/* Opt-out utility if any image should not animate */
+img.no-img-hover,
+img.no-img-hover:hover,
+img.no-img-hover:focus-visible {
+  transform: none !important;
+  filter: none !important;
+  box-shadow: none !important;
 }

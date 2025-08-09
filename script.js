@@ -84,41 +84,98 @@ function downloadResume() {
     });
   }
 
-  // Optimized Typing Animation
-  const typingText = document.getElementById('typing-text');
-  const texts = ['Abir Maji', 'a Developer', 'a Creator'];
-  let textIndex = 0;
-  let charIndex = 0;
-  let isDeleting = false;
-  let typingSpeed = 120;
-
-  function typeText() {
-    const currentText = texts[textIndex];
-    
-    if (isDeleting) {
-      typingText.textContent = currentText.substring(0, charIndex - 1);
-      charIndex--;
-      typingSpeed = 50;
-    } else {
-      typingText.textContent = currentText.substring(0, charIndex + 1);
-      charIndex++;
-      typingSpeed = 100;
-    }
-
-    if (!isDeleting && charIndex === currentText.length) {
-      typingSpeed = 2000; // Pause at end
-      isDeleting = true;
-    } else if (isDeleting && charIndex === 0) {
-      isDeleting = false;
-      textIndex = (textIndex + 1) % texts.length;
-      typingSpeed = 500; // Pause before typing next word
-    }
-
-    setTimeout(typeText, typingSpeed);
+  // Mobile hamburger toggle
+  const hamburger = document.querySelector('.hamburger');
+  const navMenu = document.querySelector('.nav-menu');
+  if (hamburger && navMenu) {
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navMenu.classList.toggle('active');
+    });
   }
 
-  // Start typing animation after a delay
-  setTimeout(typeText, 1000);
+  // Navbar shrink on scroll
+  const navbar = document.querySelector('.navbar');
+  function updateNavbarOnScroll() {
+    if (!navbar) return;
+    if (window.scrollY > 12) {
+      navbar.classList.add('is-scrolled');
+    } else {
+      navbar.classList.remove('is-scrolled');
+    }
+  }
+  updateNavbarOnScroll();
+  window.addEventListener('scroll', updateNavbarOnScroll, { passive: true });
+
+  // Typing animation disabled by default
+  const enableTyping = false;
+  const typingText = document.getElementById('typing-text');
+  if (enableTyping && typingText) {
+    const texts = ['Abir Maji', 'a Developer', 'a Creator'];
+    let textIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    let typingSpeed = 120;
+
+    function typeText() {
+      const currentText = texts[textIndex];
+      if (isDeleting) {
+        typingText.textContent = currentText.substring(0, charIndex - 1);
+        charIndex--;
+        typingSpeed = 50;
+      } else {
+        typingText.textContent = currentText.substring(0, charIndex + 1);
+        charIndex++;
+        typingSpeed = 100;
+      }
+      if (!isDeleting && charIndex === currentText.length) {
+        typingSpeed = 2000;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        textIndex = (textIndex + 1) % texts.length;
+        typingSpeed = 500;
+      }
+      setTimeout(typeText, typingSpeed);
+    }
+    setTimeout(typeText, 1000);
+  }
+  
+  // Typing animation for hero subtitle (looping, with glow)
+  const heroSubtitle = document.querySelector('.hero-subtitle');
+  if (heroSubtitle) {
+    const fullSubtitleText = heroSubtitle.textContent.trim();
+    const typingSpeed = 65; // per char
+    const pauseAfterType = 1400; // ms pause after full text appears
+    const pauseBeforeRestart = 500; // ms before retyping again
+
+    function runTypingLoop() {
+      heroSubtitle.textContent = '';
+      heroSubtitle.style.opacity = '1';
+      heroSubtitle.classList.add('typing');
+      let i = 0;
+
+      function typeNext() {
+        if (!heroSubtitle) return;
+        if (i < fullSubtitleText.length) {
+          heroSubtitle.textContent += fullSubtitleText.charAt(i);
+          i += 1;
+          setTimeout(typeNext, typingSpeed);
+        } else {
+          heroSubtitle.classList.remove('typing');
+          heroSubtitle.classList.add('subtitle-glow');
+          setTimeout(() => {
+            heroSubtitle.classList.remove('subtitle-glow');
+            setTimeout(runTypingLoop, pauseBeforeRestart);
+          }, pauseAfterType);
+        }
+      }
+
+      typeNext();
+    }
+
+    setTimeout(runTypingLoop, 500);
+  }
 
   // Parallax effect for floating elements
   const floatingElements = document.querySelectorAll('.float-element');
@@ -133,18 +190,44 @@ function downloadResume() {
     });
   });
 
-  // Fast smooth scroll for navigation links
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      e.preventDefault();
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        const targetPosition = target.offsetTop - 80; // Account for navbar height
-        window.scrollTo({
-          top: targetPosition,
-          behavior: 'smooth',
-          duration: 800 // Faster scrolling
-        });
+  // Smooth scroll for all anchor links
+  const allAnchorLinks = document.querySelectorAll('a[href^="#"]');
+  allAnchorLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+        // Close mobile nav if open (only for nav links)
+        if (this.classList.contains('nav-link')) {
+          const navMenu = document.querySelector('.nav-menu');
+          if (navMenu && navMenu.classList.contains('active')) {
+            navMenu.classList.remove('active');
+          }
+        }
+      }
+    });
+  });
+
+  // Smooth scroll for nav links
+  const navLinks = document.querySelectorAll('.nav-link');
+  navLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+        // Close mobile nav if open
+        const navMenu = document.querySelector('.nav-menu');
+        if (navMenu && navMenu.classList.contains('active')) {
+          navMenu.classList.remove('active');
+        }
       }
     });
   });
@@ -339,6 +422,44 @@ function downloadResume() {
   document.querySelectorAll('section').forEach(section => {
     observer.observe(section);
   });
+
+  // Contact Form Handler
+  const contactForm = document.getElementById('contactForm');
+  const formStatus = document.getElementById('form-status');
+  if (contactForm) {
+    contactForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      formStatus.textContent = 'Sending...';
+      formStatus.style.color = 'var(--primary-color)';
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      const formData = {
+        name: contactForm.name.value,
+        email: contactForm.email.value,
+        message: contactForm.message.value
+      };
+      try {
+        const response = await fetch('http://localhost:3000/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData)
+        });
+        const result = await response.json();
+        if (result.success) {
+          formStatus.textContent = 'Thank you! Your message has been sent.';
+          formStatus.style.color = 'var(--primary-color)';
+          contactForm.reset();
+        } else {
+          formStatus.textContent = result.message || 'Something went wrong. Please try again.';
+          formStatus.style.color = 'red';
+        }
+      } catch (error) {
+        formStatus.textContent = 'Could not send message. Please try again later.';
+        formStatus.style.color = 'red';
+      }
+      submitBtn.disabled = false;
+    });
+  }
 });
   
 
