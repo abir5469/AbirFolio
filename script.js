@@ -84,15 +84,212 @@ function downloadResume() {
     });
   }
 
-  // Mobile hamburger toggle
+  // Mobile navigation system - consolidated and enhanced
   const hamburger = document.querySelector('.hamburger');
   const navMenu = document.querySelector('.nav-menu');
+  const mobileBreakpoint = window.matchMedia('(max-width: 992px)');
+  
   if (hamburger && navMenu) {
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('active');
-      navMenu.classList.toggle('active');
+    console.log('Mobile navigation system initialized');
+    
+    // Prevent default touch behavior on mobile
+    hamburger.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+    }, { passive: false });
+    
+    // Enhanced hamburger click handler
+    function handleHamburgerClick(e) {
+      try {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        // Toggle mobile navigation
+        const wasActive = navMenu.classList.contains('active');
+        
+        if (wasActive) {
+          // Closing menu
+          hamburger.classList.remove('active');
+          navMenu.classList.remove('active');
+          document.body.classList.remove('nav-open');
+          console.log('Mobile navigation closed');
+        } else {
+          // Opening menu
+          hamburger.classList.add('active');
+          navMenu.classList.add('active');
+          document.body.classList.add('nav-open');
+          console.log('Mobile navigation opened');
+          
+          // Add focus trap for accessibility
+          const firstLink = navMenu.querySelector('.nav-link');
+          if (firstLink) {
+            firstLink.focus();
+            console.log('Focus set to first navigation link');
+          }
+        }
+      } catch (error) {
+        console.error('Error in hamburger click handler:', error);
+      }
+    }
+    
+    hamburger.addEventListener('click', handleHamburgerClick);
+    
+    // Close mobile nav when clicking on a link
+    const navLinks = navMenu.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        
+        // Close mobile nav
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+        document.body.classList.remove('nav-open');
+        
+        // Get the target section and scroll
+        const targetId = link.getAttribute('href');
+        if (targetId && targetId !== '#') {
+          const targetSection = document.querySelector(targetId);
+          if (targetSection) {
+            // Calculate offset for fixed navbar
+            const navbarHeight = document.querySelector('.navbar')?.offsetHeight || 0;
+            const targetPosition = targetSection.offsetTop - navbarHeight - 20;
+            
+            // Smooth scroll to section with offset
+            window.scrollTo({
+              top: targetPosition,
+              behavior: 'smooth'
+            });
+          }
+        }
+      });
+    });
+    
+    // Close mobile nav when clicking outside
+    document.addEventListener('click', (e) => {
+      if (navMenu.classList.contains('active') && 
+          !hamburger.contains(e.target) && 
+          !navMenu.contains(e.target)) {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+        document.body.classList.remove('nav-open');
+      }
+    });
+    
+    // Close mobile nav on escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+        document.body.classList.remove('nav-open');
+      }
+    });
+    
+    // Close mobile nav on window resize/breakpoint change
+    function handleBreakpointChange() {
+      // Close menu when switching to desktop
+      if (!mobileBreakpoint.matches && navMenu.classList.contains('active')) {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+        document.body.classList.remove('nav-open');
+      }
+      // Let CSS control layout; just ensure inline overrides are cleared
+      navMenu.style.removeProperty('display');
+      navMenu.style.removeProperty('right');
+    }
+    mobileBreakpoint.addEventListener('change', handleBreakpointChange);
+    window.addEventListener('resize', handleBreakpointChange);
+    
+    // Prevent body scroll when mobile nav is open
+    const preventScroll = (e) => {
+      if (document.body.classList.contains('nav-open')) {
+        e.preventDefault();
+        e.stopPropagation();
+        return false;
+      }
+    };
+    
+    // Add touch event listeners for mobile
+    document.addEventListener('touchmove', preventScroll, { passive: false });
+    document.addEventListener('wheel', preventScroll, { passive: false });
+    
+    // Handle swipe gestures for mobile navigation
+    let touchStartX = 0;
+    let touchEndX = 0;
+    
+    navMenu.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    
+    navMenu.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    }, { passive: true });
+    
+    function handleSwipe() {
+      const swipeThreshold = 50;
+      const swipeDistance = touchEndX - touchStartX;
+      
+      // Swipe right to close menu
+      if (swipeDistance > swipeThreshold && navMenu.classList.contains('active')) {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+        document.body.classList.remove('nav-open');
+      }
+    }
+    
+    // Initialize mobile navigation
+    function initMobileNav() {
+      // Reset any existing states
+      hamburger.classList.remove('active');
+      navMenu.classList.remove('active');
+      document.body.classList.remove('nav-open');
+      
+      // Clear any inline styles; CSS media queries handle visibility
+      navMenu.style.removeProperty('display');
+      navMenu.style.removeProperty('right');
+    }
+    
+    // Initialize on load
+    initMobileNav();
+    
+    // Re-initialize on resize
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(initMobileNav, 250);
     });
   }
+
+  // Enhanced smooth scrolling for all navigation links (desktop and mobile)
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const targetId = link.getAttribute('href');
+      // Redirect certifications link to internships section
+      const normalizedTarget = targetId === '#certifications' ? '#internships' : targetId;
+      if (normalizedTarget && normalizedTarget !== '#') {
+        e.preventDefault();
+        
+        // Close mobile nav if it's open
+        if (navMenu && navMenu.classList.contains('active')) {
+          hamburger.classList.remove('active');
+          navMenu.classList.remove('active');
+          document.body.classList.remove('nav-open');
+        }
+        
+        const targetSection = document.querySelector(normalizedTarget);
+        if (targetSection) {
+          // Calculate offset for fixed navbar
+          const navbarHeight = document.querySelector('.navbar')?.offsetHeight || 0;
+          const targetPosition = targetSection.offsetTop - navbarHeight - 20;
+          
+          // Smooth scroll to section with offset
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      }
+    });
+  });
 
   // Navbar shrink on scroll
   const navbar = document.querySelector('.navbar');
@@ -194,7 +391,8 @@ function downloadResume() {
   const allAnchorLinks = document.querySelectorAll('a[href^="#"]');
   allAnchorLinks.forEach(link => {
     link.addEventListener('click', function(e) {
-      const href = this.getAttribute('href');
+      let href = this.getAttribute('href');
+      if (href === '#certifications') href = '#internships';
       if (href && href.startsWith('#')) {
         const target = document.querySelector(href);
         if (target) {
@@ -426,40 +624,86 @@ function downloadResume() {
   // Contact Form Handler
   const contactForm = document.getElementById('contactForm');
   const formStatus = document.getElementById('form-status');
+  
   if (contactForm) {
     contactForm.addEventListener('submit', async function(e) {
       e.preventDefault();
-      formStatus.textContent = 'Sending...';
-      formStatus.style.color = 'var(--primary-color)';
+      
+      // Get form elements
       const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const nameInput = contactForm.querySelector('#name');
+      const emailInput = contactForm.querySelector('#email');
+      const messageInput = contactForm.querySelector('#message');
+      
+      // Basic validation
+      if (!nameInput.value.trim() || !emailInput.value.trim() || !messageInput.value.trim()) {
+        formStatus.textContent = 'Please fill in all fields.';
+        formStatus.style.color = 'red';
+        return;
+      }
+      
+      // Email validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(emailInput.value.trim())) {
+        formStatus.textContent = 'Please enter a valid email address.';
+        formStatus.style.color = 'red';
+        return;
+      }
+      
+      // Show sending status
+      formStatus.textContent = 'Sending message...';
+      formStatus.style.color = 'var(--primary-color)';
       submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      
       const formData = {
-        name: contactForm.name.value,
-        email: contactForm.email.value,
-        message: contactForm.message.value
+        name: nameInput.value.trim(),
+        email: emailInput.value.trim(),
+        message: messageInput.value.trim()
       };
+      
       try {
-        const response = await fetch('http://localhost:3000/contact', {
+        // Prefer same-origin if the site is served from the Express server; otherwise fallback to localhost:3000
+        const apiBase = (window.location.port === '3000') ? '' : 'http://localhost:3000';
+        const response = await fetch(`${apiBase}/contact`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(formData)
         });
+        
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
         const result = await response.json();
+        
         if (result.success) {
-          formStatus.textContent = 'Thank you! Your message has been sent.';
-          formStatus.style.color = 'var(--primary-color)';
+          formStatus.textContent = '✅ Thank you! Your message has been sent successfully.';
+          formStatus.style.color = '#4CAF50';
           contactForm.reset();
+          
+          // Clear status after 5 seconds
+          setTimeout(() => {
+            formStatus.textContent = '';
+          }, 5000);
         } else {
-          formStatus.textContent = result.message || 'Something went wrong. Please try again.';
+          formStatus.textContent = `❌ ${result.message || 'Something went wrong. Please try again.'}`;
           formStatus.style.color = 'red';
         }
       } catch (error) {
-        formStatus.textContent = 'Could not send message. Please try again later.';
+        console.error('Form submission error:', error);
+        formStatus.textContent = '❌ Could not connect to server. Please make sure: (1) MySQL is running, (2) npm start has been executed, (3) port 3000 is reachable.';
         formStatus.style.color = 'red';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message';
       }
-      submitBtn.disabled = false;
     });
   }
+
+
+
+
 });
   
 
